@@ -1,0 +1,28 @@
+label: pathology_group
+primary_features:
+  - age
+  - menopausal_status
+  - gravidity
+  - parity
+  - child_alive
+  - HPV_overall
+  - HPV16
+  - HPV18
+  - cytology_grade
+  - colpo_impression
+  - TZ_type
+  - iodine_negative
+extended_features:
+  - age
+  - menopausal_status
+  - gravidity
+  - parity
+  - child_alive
+  - HPV_overall
+  - HPV16
+  - HPV18
+  - cytology_grade
+  - colpo_impression
+  - TZ_type
+  - iodine_negative
+  - clinician_image_assessment

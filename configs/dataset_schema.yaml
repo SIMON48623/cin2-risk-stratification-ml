@@ -1,0 +1,67 @@
+# Public schema. Patient identifiers are not required for the synthetic demo and are removed from public outputs.
+project_name: cervical_cin2_risk
+label_column: pathology_group
+raw_image_assessment_column: pathology_fig
+renamed_image_assessment_column: clinician_image_assessment
+identifier_columns: []
+required_internal_columns:
+  - age
+  - menopausal_status
+  - gravidity
+  - parity
+  - HPV_overall
+  - HPV16
+  - HPV18
+  - HPV_other_hr
+  - cytology_grade
+  - colpo_impression
+  - TZ_type
+  - iodine_negative
+  - atypical_vessels
+  - child_alive
+  - pathology_group
+optional_internal_columns:
+  - pathology_fig
+  - clinician_image_assessment
+create_missing_identifiers: false
+column_aliases:
+  patient_id: [patient_id, id, case_id, subject_id, patientid]
+  patient_name: [patient_name, name, patient]
+  age: [age, 年龄]
+  menopausal_status: [menopausal_status, menopause, menopausal, 绝经状态]
+  gravidity: [gravidity, gravida, 孕次]
+  parity: [parity, para, 产次]
+  HPV_overall: [HPV_overall, hr_hpv, hpv_overall, 高危HPV总体]
+  HPV16: [HPV16, hpv16, HPV_16]
+  HPV18: [HPV18, hpv18, HPV_18]
+  HPV_other_hr: [HPV_other_hr, hpv_other_hr, other_hr_hpv]
+  cytology_grade: [cytology_grade, cytology, tct_grade, 细胞学分级]
+  colpo_impression: [colpo_impression, colposcopic_impression, colpo]
+  TZ_type: [TZ_type, tz_type, transformation_zone_type]
+  iodine_negative: [iodine_negative, schiller_negative, 碘试验阴性]
+  atypical_vessels: [atypical_vessels, atypical_vessel]
+  child_alive: [child_alive, living_child, 存活子女]
+  pathology_fig: [pathology_fig, clinician_image_assessment, image_assessment, 图像判断]
+  pathology_group: [pathology_group, label, outcome, pathology, 病理分组]
+label_positive_values: [1, '1', CIN2+, cin2+, HSIL+, hsil+, positive, POSITIVE]
+label_negative_values: [0, '0', non-CIN2+, non_cin2+, <=CIN1, cin1_or_below, negative, NEGATIVE]
+binary_positive_values: [1, '1', yes, Yes, YES, positive, Positive, TRUE, true, 阳性, 是]
+binary_negative_values: [0, '0', no, No, NO, negative, Negative, FALSE, false, 阴性, 否]
+ordinal_maps:
+  cytology_grade:
+    NILM: 0
+    ASC-US: 1
+    ASC-H: 2
+    LSIL: 3
+    HSIL: 4
+    AGC: 5
+  colpo_impression:
+    正常: 0
+    轻度可疑: 1
+    中度可疑: 2
+    重度可疑: 3
+    高度怀疑CIN3+: 4
+  TZ_type:
+    完全可见: 1
+    部分可见: 2
+    不可见: 3

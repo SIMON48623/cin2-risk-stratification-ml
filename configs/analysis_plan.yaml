@@ -1,0 +1,5 @@
+models_for_mvp:
+  - logistic
+  - xgboost
+  - lightgbm
+calibration_top_k: 2

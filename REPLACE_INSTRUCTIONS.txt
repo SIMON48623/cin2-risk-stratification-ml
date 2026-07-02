@@ -1,0 +1,38 @@
+直接替换说明
+
+1. 先备份你当前工程目录。
+2. 将本压缩包解压到一个新目录，或直接覆盖原工程中的同名文件夹与文件：
+   - app/
+   - configs/
+   - docs/
+   - manuscript/
+   - scripts/
+   - src/
+   - tests/
+   - README.md
+   - requirements.txt
+   - pyproject.toml
+   - setup.cfg
+   - Makefile
+   - .gitignore
+3. 不建议覆盖你本地已有的真实原始数据文件。请把你的 Excel 放在：
+   - data/raw/development_private.xlsx
+   - data/raw/external_private.xlsx
+   或者修改 configs/paths.yaml 指向你的实际文件。
+4. 运行顺序：
+   - pip install -r requirements.txt
+   - python scripts/99_run_all_mvp.py
+   - python scripts/20_build_streamlit_app.py
+   - streamlit run app/streamlit_app.py
+5. 如果要开源到 GitHub：
+   - 删除 data/raw/ 下真实数据
+   - 删除 results/ 下真实结果（可选）
+   - 保留 configs/dataset_schema.yaml 作为字段映射模板
+
+本版本新增重点：
+- 配置驱动的数据路径与字段映射
+- 内部模型综合比较图
+- 自动主推模型选择摘要
+- 主推树模型的 SHAP 全局图与 waterfall 图
+- 主推线性模型的系数/OR 与个体贡献图
+- Streamlit 页面可直接读取比较结果和解释图

@@ -1,0 +1,4 @@
+grid_start: 0.05
+grid_end: 0.95
+grid_step: 0.01
+high_sensitivity_target: 0.95

@@ -1,0 +1,57 @@
+# Python
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.venv/
+venv/
+env/
+.ipynb_checkpoints/
+
+# OS / IDE
+.DS_Store
+.vscode/
+.idea/
+
+# Private clinical data
+/data/raw/*
+!/data/raw/.gitkeep
+/data/processed/*
+!/data/processed/.gitkeep
+/data/interim/*
+!/data/interim/.gitkeep
+/data/metadata/*.csv
+/data/metadata/*.json
+/data/metadata/*.xlsx
+/data/metadata/*.parquet
+
+# Generated results and derivative artifacts
+/results/**/*.csv
+/results/**/*.json
+/results/**/*.pkl
+/results/**/*.joblib
+/results/**/*.parquet
+/results/**/*.png
+/results/**/*.pdf
+/results/**/*.xlsx
+!/results/**/.gitkeep
+!/results/README.md
+
+# Streamlit/model bundles generated from private data
+/app/model_bundle/*.pkl
+/app/model_bundle/*.joblib
+/app/model_bundle/*.json
+/app/model_bundle/*.csv
+/app/model_bundle/*.png
+!/app/model_bundle/README.md
+!/app/model_bundle/.gitkeep
+
+# Common sensitive files
+*.xlsx
+*.xls
+*.docx
+*.pdf
+*.log
+*.sav
+*.pt
+*.pth
+*.ckpt
